@@ -1,0 +1,35 @@
+name: Update Trae CN
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Every day at 03:00 UTC.
+    - cron: "0 3 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@main
+
+      - name: Update sources.json
+        run: nix run .#update
+
+      - name: Commit and push changes
+        run: |
+          if git diff --quiet -- packages/trae-cn/sources.json; then
+            echo "Already up to date"
+            exit 0
+          fi
+          VERSION=$(jq -r '.version' packages/trae-cn/sources.json)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add packages/trae-cn/sources.json
+          git commit -m "chore(trae-cn): update to ${VERSION}"
+          git push

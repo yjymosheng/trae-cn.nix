@@ -1,0 +1,22 @@
+{
+  "version": "2.3.122315",
+  "vscodeVersion": "1.107.1",
+  "sources": {
+    "x86_64-linux": {
+      "url": "https://lf-cdn.trae.com.cn/obj/trae-com-cn/pkg/app/releases/stable/2.3.122315/linux/TRAE_CN-linux-x64.deb",
+      "hash": "sha256-eOzEV/Qq6sMW6/U/Vu6c4VIobCHvsukTw4FT9EoWJNI="
+    },
+    "aarch64-linux": {
+      "url": "https://lf-cdn.trae.com.cn/obj/trae-com-cn/pkg/app/releases/stable/2.3.122315/linux/TRAE_CN-linux-arm64.deb",
+      "hash": "sha256-uuyYMni/QJ6psgz8PqDArjTuEx///y3h1zg/04Cz9Yg="
+    },
+    "x86_64-darwin": {
+      "url": "https://lf-cdn.trae.com.cn/obj/trae-com-cn/pkg/app/releases/stable/2.3.122315/darwin/TRAE_CN-darwin-x64.dmg",
+      "hash": "sha256-XlYsAzFAg+QJ2Ht9MVSNUUUDbsTaVt6hBt3n6sZsKcY="
+    },
+    "aarch64-darwin": {
+      "url": "https://lf-cdn.trae.com.cn/obj/trae-com-cn/pkg/app/releases/stable/2.3.122315/darwin/TRAE_CN-darwin-arm64.dmg",
+      "hash": "sha256-X4mBAQRKlv3dXr+yiPIkR9rn+5IE5ttgofAPqa77df0="
+    }
+  }
+}
