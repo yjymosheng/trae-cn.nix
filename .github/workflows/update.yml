@@ -19,7 +19,7 @@ jobs:
         uses: DeterminateSystems/nix-installer-action@main
 
       - name: Update sources.json
-        run: nix run .#update
+        run: ./packages/trae-cn/update.sh
 
       - name: Commit and push changes
         run: |

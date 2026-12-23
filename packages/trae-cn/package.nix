@@ -61,7 +61,9 @@ in
   extraNativeBuildInputs = lib.optional hostPlatform.isDarwin undmg;
 
   tests = { };
-  updateScript = ./update.sh;
+  # Updates are handled by the repo's GitHub Actions workflow, not by the
+  # package's own update script.
+  updateScript = null;
 
   meta = {
     description = "AI-powered IDE by ByteDance, The Real AI Engine";

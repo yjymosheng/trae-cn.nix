@@ -3,42 +3,9 @@
 # shellcheck shell=bash
 set -euo pipefail
 
-script_dir=$(cd -- "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-
-# Locate the checkout whose packages/trae-cn/sources.json should be rewritten.
-# `nix run github:yjymosheng/trae-cn.nix#update` executes this script from the
-# read-only store, so prefer the current working tree / git checkout first.
-pkg_dir="${1:-${TRAE_CN_PKG_DIR:-}}"
-if [[ -n "$pkg_dir" ]]; then
-  if [[ -f "$pkg_dir/sources.json" ]]; then
-    :
-  elif [[ -f "$pkg_dir/packages/trae-cn/sources.json" ]]; then
-    pkg_dir="$pkg_dir/packages/trae-cn"
-  else
-    echo "Error: $pkg_dir does not look like a trae-cn.nix checkout or package dir." >&2
-    exit 1
-  fi
-fi
-if [[ -z "$pkg_dir" && -f "$PWD/packages/trae-cn/sources.json" ]]; then
-  pkg_dir="$PWD/packages/trae-cn"
-fi
-if [[ -z "$pkg_dir" ]]; then
-  repo_root=$(git rev-parse --show-toplevel 2>/dev/null || true)
-  if [[ -n "$repo_root" && -f "$repo_root/packages/trae-cn/sources.json" ]]; then
-    pkg_dir="$repo_root/packages/trae-cn"
-  fi
-fi
-if [[ -z "$pkg_dir" && "$script_dir" != /nix/store/* && -f "$script_dir/sources.json" ]]; then
-  pkg_dir="$script_dir"
-fi
-
-if [[ -z "$pkg_dir" ]]; then
-  echo "Error: no trae-cn.nix checkout found." >&2
-  echo "Run from the repository root, pass the checkout path as the first argument," >&2
-  echo "or set TRAE_CN_PKG_DIR=/path/to/trae-cn.nix/packages/trae-cn" >&2
-  exit 1
-fi
-cd "$pkg_dir"
+# Maintenance script used only by GitHub Actions; the flake itself exposes no
+# update entry point. Runs in its own package directory inside the checkout.
+cd -- "$(dirname "${BASH_SOURCE[0]}")"
 
 CURRENT_VERSION=$(jq -r '.version' sources.json)
 
