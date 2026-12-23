@@ -54,6 +54,5 @@ Supported platforms: `x86_64-linux`, `aarch64-linux`, `x86_64-darwin`,
 ./packages/trae-cn/update.sh   # or: nix run .#update
 ```
 
-The GitHub Actions workflow `.github/workflows/update.yml` runs this on a
-schedule and opens a commit when a new version is available. It can also be
-triggered manually from the Actions tab.
+The GitHub Actions workflow `.github/workflows/update.yml` runs this monthly (on the 1st) and commits when a new version is available.
+It can also be triggered manually from the Actions tab.

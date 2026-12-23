@@ -3,8 +3,8 @@ name: Update Trae CN
 on:
   workflow_dispatch:
   schedule:
-    # Every day at 03:00 UTC.
-    - cron: "0 3 * * *"
+    # Monthly on the 1st at 03:00 UTC (roughly every 30 days).
+    - cron: "0 3 1 * *"
 
 permissions:
   contents: write
