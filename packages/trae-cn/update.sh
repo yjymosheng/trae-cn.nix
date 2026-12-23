@@ -117,10 +117,11 @@ for sys in x86_64-linux aarch64-linux x86_64-darwin aarch64-darwin; do
   if [[ "$sys" == "x86_64-linux" && -n "$deb_path" ]]; then
     if command -v dpkg-deb &>/dev/null; then
       # product.json's `version` is the VS Code base version Trae is built on.
+      # dpkg-deb --fsys-tarfile emits paths with a leading "./".
       VSCODE_VERSION=$(dpkg-deb --fsys-tarfile "$deb_path" 2>/dev/null \
         | tar -x -O --no-same-permissions --no-same-owner \
-            "usr/share/trae-cn/resources/app/product.json" 2>/dev/null \
-        | jq -r '.version' 2>/dev/null || echo "")
+            "./usr/share/trae-cn/resources/app/product.json" 2>/dev/null \
+        | jq -r '.version' 2>/dev/null || true)
     fi
   fi
 done

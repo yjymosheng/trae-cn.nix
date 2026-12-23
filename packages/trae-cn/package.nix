@@ -85,21 +85,22 @@ in
     ];
     mainProgram = "trae-cn";
   };
-}).overrideAttrs (
-  oldAttrs:
-  lib.optionalAttrs hostPlatform.isLinux {
-    buildInputs = oldAttrs.buildInputs ++ [
-      curl
-      openssl
-    ];
-    autoPatchelfIgnoreMissingDeps = [
-      "libc.musl-x86_64.so.1"
-      "libsoup-3.0.so.0"
-      "libwebkit2gtk-4.1.so.0"
-    ];
-    preFixup = oldAttrs.preFixup + ''
-      find $out -name "*.musl.node" -delete
-      find $out -name "*musl*" -type d -exec rm -rf {} +
-    '';
-  }
-)
+}).overrideAttrs
+  (
+    oldAttrs:
+    lib.optionalAttrs hostPlatform.isLinux {
+      buildInputs = oldAttrs.buildInputs ++ [
+        curl
+        openssl
+      ];
+      autoPatchelfIgnoreMissingDeps = [
+        "libc.musl-x86_64.so.1"
+        "libsoup-3.0.so.0"
+        "libwebkit2gtk-4.1.so.0"
+      ];
+      preFixup = oldAttrs.preFixup + ''
+        find $out -name "*.musl.node" -delete
+        find $out -name "*musl*" -type d -exec rm -rf {} +
+      '';
+    }
+  )

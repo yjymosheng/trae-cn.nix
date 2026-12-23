@@ -1,7 +1,7 @@
 {
   description = "Third-party Nix flake packaging Trae CN (ByteDance AI IDE)";
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs?ref=nixos-26.11";
 
   outputs =
     { self, nixpkgs }:
@@ -13,15 +13,19 @@
         "aarch64-darwin"
       ];
       eachSystem = nixpkgs.lib.genAttrs systems;
+
+      pkgsFor =
+        system:
+        import nixpkgs {
+          inherit system;
+          config.allowUnfree = true;
+        };
     in
     {
       packages = eachSystem (
         system:
         let
-          pkgs = import nixpkgs {
-            inherit system;
-            config.allowUnfree = true;
-          };
+          pkgs = pkgsFor system;
         in
         {
           trae-cn = pkgs.callPackage ./packages/trae-cn/package.nix { };
@@ -29,19 +33,17 @@
         }
       );
 
-      # `nix run .#update` -> fetches the latest Trae CN release and rewrites
+      # `nix run .#update` fetches the latest Trae CN release and rewrites
       # packages/trae-cn/sources.json in the current checkout.
       apps = eachSystem (
         system:
         let
-          pkgs = import nixpkgs {
-            inherit system;
-            config.allowUnfree = true;
-          };
+          pkgs = pkgsFor system;
           update = pkgs.writeShellApplication {
             name = "update-trae-cn";
             runtimeInputs = with pkgs; [
               bash
+              cacert
               coreutils
               curl
               dpkg
@@ -53,7 +55,6 @@
             ];
             text = ''
               set -euo pipefail
-              # When run from a checkout, operate on that checkout's package dir.
               if [[ -d packages/trae-cn ]]; then
                 exec bash packages/trae-cn/update.sh
               fi
@@ -69,5 +70,7 @@
           default = self.apps.${system}.update;
         }
       );
+
+      formatter = eachSystem (system: (pkgsFor system).nixfmt);
     };
 }
