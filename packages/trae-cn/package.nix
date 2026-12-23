@@ -98,8 +98,17 @@ in
         "libsoup-3.0.so.0"
         "libwebkit2gtk-4.1.so.0"
       ];
+      # nixpkgs' VS Code builder rewrites pkexec to NixOS' /run/wrappers/bin
+      # path. Keep /usr/bin/pkexec in the search list too so the flake also
+      # works on non-NixOS distros (Ubuntu/Fedora/...).
+      postPatch = oldAttrs.postPatch + ''
+        substituteInPlace resources/app/node_modules/@vscode/sudo-prompt/index.js \
+          --replace-fail "'/run/wrappers/bin/pkexec'" "'/usr/bin/pkexec', '/run/wrappers/bin/pkexec'"
+      '';
       preFixup = oldAttrs.preFixup + ''
-        find $out -name "*.musl.node" -delete
+        # Drop the musl-only native addons; they cannot be patched against
+        # glibc and are never loaded on glibc systems (including NixOS).
+        find $out -name "*musl*.node" -delete
         find $out -name "*musl*" -type d -exec rm -rf {} +
       '';
     }
