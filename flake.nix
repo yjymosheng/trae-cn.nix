@@ -56,9 +56,9 @@
             text = ''
               set -euo pipefail
               if [[ -d packages/trae-cn ]]; then
-                exec bash packages/trae-cn/update.sh
+                exec bash packages/trae-cn/update.sh "$@"
               fi
-              exec bash ${./packages/trae-cn/update.sh}
+              exec bash ${./packages/trae-cn/update.sh} "$@"
             '';
           };
         in
