@@ -63,11 +63,18 @@
           };
         in
         {
+          # `nix run github:yjymosheng/trae-cn.nix` -> launch Trae CN.
+          default = {
+            type = "app";
+            program = "${self.packages.${system}.trae-cn}/bin/trae-cn";
+          };
+
+          # `nix run .#update` -> rewrite packages/trae-cn/sources.json in a
+          # git checkout (not useful from a store copy of the flake).
           update = {
             type = "app";
             program = "${update}/bin/update-trae-cn";
           };
-          default = self.apps.${system}.update;
         }
       );
 
